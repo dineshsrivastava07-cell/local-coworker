@@ -1,0 +1,124 @@
+# Local Coworker - Configuration Settings
+# =========================================
+# This file contains all configurable settings for the Local Coworker system.
+# Copy to ~/.local-coworker/settings.yaml to override defaults.
+
+# Server Configuration
+server:
+  host: "127.0.0.1"
+  port: 8765
+  debug: false
+  cors_origins:
+    - "http://localhost:3000"
+    - "http://127.0.0.1:3000"
+
+# Ollama LLM Configuration
+ollama:
+  base_url: "http://localhost:11434"
+  primary_model: "qwen2.5-coder:7b"
+  fallback_model: "llama3.2:3b"
+  embedding_model: "nomic-embed-text"
+  timeout: 120
+  max_retries: 3
+  context_window: 32768
+  temperature: 0.7
+  top_p: 0.9
+
+# ChromaDB Memory Configuration
+chroma:
+  persist_directory: "~/.local-coworker/chroma"
+  collection_prefix: "coworker"
+  embedding_dimension: 768
+
+# Safety Configuration
+safety:
+  require_approval_for:
+    - send_email
+    - delete_file
+    - run_command
+    - external_request
+    - bulk_operation
+  
+  approval_timeout: 300  # seconds
+  
+  blocked_domains:
+    - "malware.com"
+    - "phishing.site"
+  
+  blocked_commands:
+    - "rm -rf /"
+    - "format"
+    - "mkfs"
+    - ":(){:|:&};:"
+    - "dd if=/dev/zero"
+  
+  allowed_file_extensions:
+    - ".txt"
+    - ".md"
+    - ".json"
+    - ".yaml"
+    - ".yml"
+    - ".py"
+    - ".js"
+    - ".ts"
+    - ".html"
+    - ".css"
+    - ".csv"
+    - ".xlsx"
+    - ".docx"
+    - ".pptx"
+    - ".pdf"
+  
+  max_file_size_mb: 100
+  
+  safe_defaults:
+    email_mode: "draft"  # draft | send
+    file_mode: "preview"  # preview | execute
+    command_mode: "confirm"  # confirm | execute
+
+# Browser Automation Configuration
+browser:
+  headless: false
+  timeout: 30000
+  viewport:
+    width: 1280
+    height: 720
+  user_agent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Local-Coworker/1.0"
+  downloads_path: "~/.local-coworker/downloads"
+  screenshots_path: "~/.local-coworker/screenshots"
+
+# Desktop Automation Configuration
+desktop:
+  screenshot_on_error: true
+  failsafe: true  # PyAutoGUI failsafe (move to corner to abort)
+  pause_between_actions: 0.5  # seconds
+
+# Search Configuration
+search:
+  default_provider: "duckduckgo"  # duckduckgo | tavily
+  max_results: 10
+  safe_search: "moderate"  # off | moderate | strict
+  tavily_api_key: ""  # Set if using Tavily
+
+# Workflow Configuration
+workflow:
+  max_iterations: 10
+  retry_count: 1
+  planning_enabled: true
+  critic_enabled: true
+  memory_enabled: true
+
+# Logging Configuration
+logging:
+  level: "INFO"  # DEBUG | INFO | WARNING | ERROR
+  file: "~/.local-coworker/logs/coworker.log"
+  max_size_mb: 10
+  backup_count: 5
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+# Paths Configuration
+paths:
+  data_dir: "~/.local-coworker"
+  temp_dir: "~/.local-coworker/temp"
+  exports_dir: "~/.local-coworker/exports"
+  backups_dir: "~/.local-coworker/backups"
